@@ -1,0 +1,37 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Python: Install Dependencies",
+            "type": "shell",
+            "command": "${command:python.interpreterPath} -m pip install -r ${workspaceFolder}/requirements.txt",
+            "args": [],
+            "group": "build",
+            "problemMatcher": ["$python"]
+        },
+        {
+            "label": "Pre-commit: Run for all files",
+            "type": "shell",
+            "command": "${command:python.interpreterPath} -m pre_commit run --all-files",
+            "args": [],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Pre-commit: Autoupdate",
+            "type": "shell",
+            "command": "${command:python.interpreterPath} -m pre_commit autoupdate",
+            "args": [],
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "Radon: Current File",
+            "type": "shell",
+            "command": "${command:python.interpreterPath} -m radon cc ${file} -a",
+            "args": [],
+            "group": "test",
+            "problemMatcher": []
+        }
+    ]
+}
